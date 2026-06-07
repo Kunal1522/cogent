@@ -22,6 +22,8 @@ export async function loadSettings(): Promise<Settings> {
 
 	if (process.env.COGENT_PROVIDER) merged.provider = process.env.COGENT_PROVIDER;
 	if (process.env.COGENT_MODEL) merged.model = process.env.COGENT_MODEL;
+	if (process.env.COGENT_MAX_TOKENS) merged.maxTokens = Number(process.env.COGENT_MAX_TOKENS);
+	if (process.env.COGENT_TEMPERATURE) merged.temperature = Number(process.env.COGENT_TEMPERATURE);
 
 	return merged;
 }
