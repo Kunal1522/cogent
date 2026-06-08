@@ -43,11 +43,15 @@ export function parseArgs(argv: string[]): CliArgs {
 			case "--model":
 				args.model = argv[++i];
 				break;
-			case "--session":
-				args.session = argv[++i];
-				break;
-			default:
-				if (!arg.startsWith("-")) positional.push(arg);
+		case "--session":
+			args.session = argv[++i];
+			break;
+		case "--verbose":
+		case "--debug":
+			process.env.DEBUG = "1";
+			break;
+		default:
+			if (!arg.startsWith("-")) positional.push(arg);
 		}
 	}
 
@@ -72,6 +76,7 @@ OPTIONS
   --session <id>      Resume a previous session
   --list-models       List all available models
   --print, -p         Non-interactive: output to stdout
+  --verbose           Enable debug logging
   --version, -v       Show version
   --help, -h          Show this help
 
