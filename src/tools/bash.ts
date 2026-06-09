@@ -6,6 +6,7 @@ import { errorResult, okResult } from "./types.js";
 
 const DEFAULT_TIMEOUT_MS = 30_000;
 const MAX_OUTPUT_CHARS = 20_000;
+const DANGEROUS_PATTERNS = [/rm\s+-rf\s+\//, /mkfs/, /dd\s+if=.*of=\/dev/];
 
 export const bashTool: Tool = {
 	name: "Bash",
@@ -29,13 +30,17 @@ export const bashTool: Tool = {
 	},
 
 	async execute(input): Promise<ReturnType<typeof okResult>> {
+		const cmd = input.command as string;
+		if (DANGEROUS_PATTERNS.some((p) => p.test(cmd))) {
+			return errorResult("Command rejected: matches a destructive pattern");
+		}
 		try {
 			const isWindows = process.platform === "win32";
 			const shell = isWindows ? "cmd.exe" : "/bin/sh";
 			const shellArgs = isWindows ? ["/c", input.command as string] : ["-c", input.command as string];
 			const timeout_ms = (input.timeout_ms as number) ?? DEFAULT_TIMEOUT_MS;
 
-			const child = spawn(shell, shellArgs, { cwd: process.cwd() });
+			const child = spawn(shell, shellArgs, { cwd: process.cwd(), env: process.env });
 
 			return new Promise((resolve) => {
 				let output = "";
