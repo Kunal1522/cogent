@@ -52,5 +52,16 @@ export async function loadSession(sessionId: string): Promise<Session | null> {
 export async function listSessions(): Promise<string[]> {
 	await ensureSessionDir();
 	const files = await readdir(getSessionDir());
-	return files.filter((f) => f.endsWith(".jsonl")).map((f) => f.replace(".jsonl", ""));
+	return files
+		.filter((f) => f.endsWith(".jsonl"))
+		.map((f) => f.replace(".jsonl", ""))
+		.sort();
+}
+
+export async function deleteSession(sessionId: string): Promise<boolean> {
+	const path = getSessionPath(sessionId);
+	if (!existsSync(path)) return false;
+	const { unlink } = await import("node:fs/promises");
+	await unlink(path);
+	return true;
 }
