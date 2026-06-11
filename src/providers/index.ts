@@ -56,6 +56,13 @@ export const MODELS: ModelInfo[] = [
 		contextWindow: 131_072,
 		maxOutputTokens: 16384,
 	},
+	{
+		id: "meta-llama/llama-4-scout-17b-16e-instruct",
+		name: "Llama 4 Scout 17B",
+		provider: "groq",
+		contextWindow: 131_072,
+		maxOutputTokens: 16384,
+	},
 ];
 
 export function createProvider(providerName: string, apiKey: string): Provider {
