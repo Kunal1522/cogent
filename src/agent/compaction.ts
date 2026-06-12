@@ -7,6 +7,7 @@ import { getApiKey } from "./loop.js";
 
 const KEEP_RECENT = 6; // messages left untouched (roughly the last 3 turns)
 const COMPACT_THRESHOLD = 0.75; // fraction of the context window before compacting
+const SUMMARY_MAX_TOKENS = 800;
 
 // Rough token estimate at ~4 characters per token — good enough for a threshold.
 export function estimateTokens(messages: Message[]): number {
@@ -52,7 +53,7 @@ export async function compactMessages(messages: Message[], providerName: string,
 		system: "You summarize conversations concisely.",
 		messages: [{ role: "user", content: summaryPrompt }],
 		tools: [],
-		max_tokens: 500,
+		max_tokens: SUMMARY_MAX_TOKENS,
 	})) {
 		if (event.type === "text_delta") summary += event.delta;
 	}
